@@ -1,14 +1,15 @@
+
 import GameCanvas from "../components/GameCanvas";
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#17251d] text-white p-6">
       <header className="max-w-6xl mx-auto mb-6">
-        <h1 className="text-4xl font-bold tracking-wide">
+        <h1 className="text-4xl font-bold">
           IIT BACHUPALLY RPG
         </h1>
         <p className="text-green-300 mt-2">
-          a fictional representation of telangana's no. #1 college.
+          Survive College. Build Your Legacy.
         </p>
       </header>
 
@@ -16,7 +17,7 @@ export default function Home() {
         <GameCanvas />
 
         <p className="text-center mt-4 text-gray-300">
-          WASD / Arrow Keys to Move · E to Interact
+          WASD / Arrow Keys to move · E to interact
         </p>
       </section>
     </main>
