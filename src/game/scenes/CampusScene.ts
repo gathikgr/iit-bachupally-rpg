@@ -388,8 +388,9 @@ this.createTrees();
 
     this.player.setCollideWorldBounds(true);
 
-    this.player.body.setSize(18, 19);
-    this.player.body.setOffset(7, 11);
+    const body = this.player.body as Phaser.Physics.Arcade.Body;
+    body.setSize(18, 19);
+    body.setOffset(7, 11);
 
     this.player.setMaxVelocity(170);
 
