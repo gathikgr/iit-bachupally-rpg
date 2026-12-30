@@ -22,9 +22,15 @@ export default class CampusScene extends Phaser.Scene {
 
   private readonly worldWidth = 1600;
   private readonly worldHeight = 1000;
+  private spawnX = 800;
+  private spawnY = 500;
 
   constructor() {
     super("CampusScene");
+  }
+  init(data: { x?: number; y?: number } = {}) {
+    this.spawnX = data.x ?? 800;
+    this.spawnY = data.y ?? 500;
   }
 
   create() {
@@ -379,10 +385,10 @@ this.createTrees();
 
   private createPlayer() {
     this.player = this.physics.add.sprite(
-      800,
-      500,
-      "player-down"
-    );
+        this.spawnX,
+        this.spawnY,
+        "player-down"
+      );
 
     this.player.setDepth(10);
 
@@ -515,16 +521,14 @@ this.createTrees();
     );
 
     if (
-      nearest &&
-      Phaser.Input.Keyboard.JustDown(this.keys.E)
-    ) {
-      this.announcement.setText(
-        `You discovered ${nearest.name}!`
-      );
-
-      this.time.delayedCall(2200, () => {
-        this.announcement.setText("");
-      });
+        nearest &&
+        Phaser.Input.Keyboard.JustDown(this.keys.E)
+      ) {
+        this.scene.start("InteriorScene", {
+            buildingName: nearest.name,
+            returnX: nearest.entranceX,
+            returnY: nearest.entranceY + 45
+          });
+        }
+      }
     }
-  }
-}

@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
+import InteriorScene from "../game/scenes/InteriorScene";
 export default function GameCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -47,7 +47,7 @@ export default function GameCanvas() {
           autoCenter: Phaser.Scale.CENTER_BOTH
         },
 
-        scene: [CampusScene]
+        scene: [CampusScene, InteriorScene]
       });
     }
 
